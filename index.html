@@ -18,6 +18,13 @@ header p { font-size:11px; margin-top:3px; color:#8A4A30; letter-spacing:1px; op
 #inputArea { display:flex; gap:10px; padding:14px; background:#FFF0E6; border-top:1px solid #FFDCC8; max-width:700px; width:100%; margin:0 auto; }
 input { flex:1; padding:13px 18px; border-radius:30px; border:1.5px solid #FFD0B8; background:#fff; outline:none; font-size:15px; }
 button { background:linear-gradient(135deg,#FF8A6B,#FF6B6B); color:#fff; border:none; padding:0 22px; border-radius:30px; font-weight:800; cursor:pointer; }
+
+.typing-dots{display:flex;gap:5px;align-items:center;background:#e8f0ff;padding:12px 16px;border-radius:18px;width:fit-content;margin:8px 0}
+.typing-dots span{width:8px;height:8px;background:#4a7cff;border-radius:50%;display:inline-block;animation:bounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-8px);opacity:1}}
+
 </style>
 </head>
 <body>
@@ -44,7 +51,7 @@ async function send(){
   inp.value = "";
   chat.scrollTop = chat.scrollHeight;
   let id = "l"+Date.now();
-  chat.innerHTML += `<div class="msg ai" id="${id}">...</div>`;
+  chat.innerHTML += `<div class="msg ai" id="${id}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
   chat.scrollTop = chat.scrollHeight;
   try{
     let res = await fetch(`${API}/chat?key=${KEY}&q=${encodeURIComponent(q)}`);
